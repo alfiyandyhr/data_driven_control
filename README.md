@@ -45,3 +45,25 @@ addpath('lib')
 Q1
 cd(projectRoot)
 ```
+
+## Run the Python simulations
+
+[dip_dynamics.py](dip_dynamics.py) compares the responses of the linear and nonlinear pendulum models under two full-state feedback gains. From the repository root, install the dependencies and run the script to plot the commanded acceleration, wheel speed, and angles.
+
+```sh
+python -m pip install control matplotlib numpy pandas scipy
+python dip_dynamics.py
+```
+
+[dip_controls.py](dip_controls.py) compares the homework feedback gain, a newly computed LQR gain, and two DDPG policies on the linear model. It expects the following Stable-Baselines3 checkpoints under `codes/HW2/Q4/`.
+
+- `trained_model/ddpg_dip.model.zip` for the first policy
+- `trained_model2/ddpg_dip.model.zip` for the second policy
+
+Provide saved checkpoints or use the training examples in [ddpg_dip.ipynb](codes/HW2/Q4/ddpg_dip.ipynb) and [ddpg_dip2.ipynb](codes/HW2/Q4/ddpg_dip2.ipynb). Both notebooks use the same reward settings and save to `ddpg_dip.model.zip`. Set the desired reward before each training run and move the resulting archive to its corresponding directory. From the repository root, run the following commands.
+
+```sh
+python -m pip install control matplotlib numpy scipy stable-baselines3
+cd codes/HW2
+python ../../dip_controls.py
+```
